@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Light only: the pages are designed on white and zinc. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #fafafa;
+  color: #18181b;
+}

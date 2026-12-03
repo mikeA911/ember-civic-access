@@ -1,0 +1,39 @@
+{
+  "name": "ember-civic-access",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ember Civic Access: an AI front desk for a public non-emergency line, built on Ember (ADR-0013).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "push-agents": "tsx scripts/push-agents.ts",
+    "load-knowledge": "tsx scripts/load-knowledge.ts"
+  },
+  "dependencies": {
+    "@telnyx/ai-agent-lib": "0.7.0",
+    "next": "16.3.0",
+    "pg": "^8.23.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pg": "^8.21.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.0",
+    "tailwindcss": "^4",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  }
+}
