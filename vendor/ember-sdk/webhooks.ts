@@ -1,4 +1,4 @@
-import type { AgentDefinition, ToolCall } from './types'
+import type { AgentDefinition, ToolCall } from './types.js'
 
 // Your app's side of agent tools (ADR-0013). Ember sends each tool call as
 //

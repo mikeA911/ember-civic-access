@@ -29,7 +29,7 @@ beforeAll(async () => {
 describe('civic schema', () => {
   it('lets civic_app record and read events, once per dedupe key', async () => {
     const insert = `insert into civic.events (kind, agent, agent_version, channel, conversation, data, dedupe_key)
-      values ('emergency', 'civic-chat', '1', 'telegram', 'c1', '{"location":"x"}', 'k1') on conflict (dedupe_key) do nothing`
+      values ('emergency', 'civic-quinn', '1', 'voice', 'c1', '{"location":"x"}', 'k1') on conflict (dedupe_key) do nothing`
     await db.exec(insert)
     await db.exec(insert)
     expect((await db.query('select * from civic.events')).rows).toHaveLength(1)

@@ -1,4 +1,4 @@
-import type { OrfReceipt, ReceiptPublicKey, ReceiptVerification } from './types'
+import type { OrfReceipt, ReceiptPublicKey, ReceiptVerification } from './types.js'
 
 // Offline receipt verification, matching Ember's signing (ADR-0011,
 // "Receipts"): canonical JSON of the receipt without `trust` (keys sorted, no

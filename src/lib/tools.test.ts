@@ -16,7 +16,7 @@ function setup() {
       version: '2026-12-03.1',
       tool,
       arguments: args,
-      context: { channel: 'telnyx', conversation, callId: conversation },
+      context: { channel: 'voice', conversation, callId: conversation },
     })
     const t = Math.floor(Date.now() / 1000)
     const signature = `t=${t},v1=${createHmac('sha256', SECRET).update(`${t}.${body}`).digest('hex')}`
@@ -35,7 +35,7 @@ describe('civic tools', () => {
       expect.objectContaining({
         kind: 'emergency',
         agent: 'civic-fil-mae',
-        channel: 'telnyx',
+        channel: 'voice',
         conversation: 'call-1',
         data: { location: 'Colon Street, Cebu', nature: 'Shop robbery in progress', callbackOk: true },
       }),

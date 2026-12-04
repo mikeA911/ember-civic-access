@@ -140,7 +140,7 @@ export interface AgentTool {
 export interface AgentDefinition {
   /** Bump on every change: conversations and tool calls record the version that handled them. */
   version: string
-  /** Display name; also the Telnyx assistant's name. */
+  /** Display name; also the voice assistant's name. */
   name: string
   description?: string
   greeting: string
@@ -148,7 +148,7 @@ export interface AgentDefinition {
   tools?: AgentTool[]
   /** Needed for voice. A chat-only agent leaves it out. */
   speech?: {
-    /** Vendor-qualified voice id, e.g. `Telnyx.Ultra.<id>` or `Azure.fil-PH-BlessicaNeural`. */
+    /** A voice id from the instance's operator (Sandz), who lists the voices and languages available. */
     voice: string
     transcriptionModel: string
     transcriptionSettings?: Record<string, unknown>
@@ -200,7 +200,7 @@ export interface ToolCall<Args = Record<string, unknown>> {
   tool: string
   arguments: Args
   context: {
-    channel: 'telnyx' | 'telegram' | 'web'
+    channel: 'voice' | 'telegram' | 'web'
     /** Ember's conversation id (chat) or the call's id (voice). */
     conversation: string | null
     callId: string | null

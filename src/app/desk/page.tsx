@@ -13,7 +13,7 @@ const KIND_STYLE: Record<CivicEvent['kind'], string> = {
   classification: 'border-zinc-200 bg-white text-zinc-800',
 }
 
-const CHANNEL: Record<CivicEvent['channel'], string> = { telnyx: 'Call', telegram: 'Telegram', web: 'Web chat' }
+const CHANNEL: Record<CivicEvent['channel'], string> = { voice: 'Call', telnyx: 'Call', telegram: 'Telegram', web: 'Web chat' }
 
 function describe(e: CivicEvent): string {
   const d = e.data as Record<string, string | boolean | null>

@@ -14,7 +14,7 @@ import type {
   ReceiptPublicKey,
   ReceiptRequest,
   ReceiptVerification,
-} from './types'
+} from './types.js'
 
 /** An error response from Ember, with its code (e.g. `forbidden`, `invalid_request`). */
 export class EmberApiError extends Error {
@@ -114,7 +114,7 @@ export class EmberClient {
 
   /**
    * Agents Ember runs for your app (ADR-0013). Push the definition, then the
-   * channels: Ember hosts voice (Telnyx), Telegram and web chat, and sends
+   * channels: Ember hosts the AI voice agent, Telegram and web chat, and sends
    * every tool call except `search_knowledge` to your toolsUrl, signed.
    */
   readonly agents = {
@@ -125,7 +125,7 @@ export class EmberClient {
     ): Promise<PushedAgent> => this.request('PUT', `/api/v1/agents/${encodeURIComponent(name)}`, input),
     list: (): Promise<{ agents: Agent[] }> => this.request('GET', '/api/v1/agents'),
     get: (name: string): Promise<Agent> => this.request('GET', `/api/v1/agents/${encodeURIComponent(name)}`),
-    /** Creates or updates the agent's Telnyx assistant from its latest definition. */
+    /** Creates or updates the agent's voice assistant from its latest definition. */
     pushVoice: (name: string): Promise<{ name: string; voice: { assistantId: string; version: string; pushedAt: string; action: 'created' | 'updated' } }> =>
       this.request('POST', `/api/v1/agents/${encodeURIComponent(name)}/voice`),
     /** Connects a Telegram bot (token from @BotFather). Ember answers its messages from then on. */

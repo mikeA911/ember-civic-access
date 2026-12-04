@@ -9,7 +9,7 @@ export interface NewEvent {
   kind: EventKind
   agent: string
   agentVersion: string
-  channel: 'telnyx' | 'telegram' | 'web'
+  channel: 'voice' | 'telnyx' | 'telegram' | 'web'
   conversation: string | null
   data: Record<string, unknown>
   dedupeKey: string
