@@ -10,8 +10,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "push-agents": "tsx scripts/push-agents.ts",
-    "load-knowledge": "tsx scripts/load-knowledge.ts"
+    "push-agents": "tsx --env-file=.env.local scripts/push-agents.ts",
+    "load-knowledge": "tsx --env-file=.env.local scripts/load-knowledge.ts"
   },
   "dependencies": {
     "@telnyx/ai-agent-lib": "0.7.0",
