@@ -9,7 +9,7 @@
 
 import { defineAgent, type AgentDefinition, type AgentTool } from '@mikea911/ember-sdk'
 
-export const AGENT_VERSION = '2026-12-03.1'
+export const AGENT_VERSION = '2026-12-04.1'
 
 export const CLASSIFICATIONS = ['emergency', 'non_emergency', 'possible_prank', 'unclear'] as const
 export const HANDOFF_REASONS = ['unclear', 'silent', 'cannot_resolve', 'caller_asked', 'emergency'] as const
@@ -45,8 +45,9 @@ export const DEMO_VOICES: DemoVoice[] = [
   // Shown to us by Telnyx on 30 November 2026 as their Filipino-capable voice.
   { key: 'fil-janice', language: 'fil', label: 'Filipino · Janice', style: 'Engaging', voice: 'Telnyx.Ultra.69092565-1c93-4a88-9f2c-ac8cddaf9f65', llm: FAST_LLM },
   { key: 'fil-mae', language: 'fil', label: 'Filipino · Mae', style: 'Calm', voice: 'Telnyx.Ultra.6d14ac2a-4dda-46f8-bd6f-0722db08ec00', llm: FAST_LLM },
-  // Juan stays on the default model for a side-by-side comparison of response speed.
-  { key: 'fil-juan', language: 'fil', label: 'Filipino · Juan', style: 'Clear', voice: 'Telnyx.Ultra.5cd73b8e-703e-4f73-9e30-56876c620204' },
+  // Juan was on the default model for a speed comparison; in the 4 December test call it
+  // repeated a whole reply after a tool call, so all voices now use the fast model.
+  { key: 'fil-juan', language: 'fil', label: 'Filipino · Juan', style: 'Clear', voice: 'Telnyx.Ultra.5cd73b8e-703e-4f73-9e30-56876c620204', llm: FAST_LLM },
 ]
 
 export const DEFAULT_DEMO_VOICE = 'en-quinn'
@@ -55,13 +56,14 @@ export const DEFAULT_DEMO_VOICE = 'en-quinn'
 export const voiceAgentName = (key: string) => `civic-${key}`
 export const CHAT_AGENT_NAME = 'civic-chat'
 
+// Short on purpose: callers start talking before a long greeting ends (test calls, 4 December 2026).
 const GREETINGS: Record<Language, string> = {
-  en: 'Hello! You are speaking with an AI assistant for the police non-emergency line. This call is transcribed. If this is an emergency, say so now, or dial 911. How can I help you?',
-  fil: 'Magandang araw po! Kayo po ay nakikipag-usap sa isang AI assistant ng non-emergency line ng pulis. Ang tawag na ito ay tina-transcribe. Kung emergency po ito, sabihin lang po ngayon, o tumawag sa 911. Paano ko po kayo matutulungan?',
+  en: 'Hello, this is the police AI assistant. This call is transcribed. How can I help?',
+  fil: 'Magandang araw po, AI assistant po ito ng pulis. Tina-transcribe po ang tawag. Ano po ang maitutulong ko?',
 }
 
 const CHAT_GREETING =
-  'Magandang araw po! Hello! I am an AI assistant for the police non-emergency line (demo). This chat is saved for review. If this is an emergency, dial 911 or tell me now. Paano ko po kayo matutulungan? How can I help?'
+  'Magandang araw po! Hello! I am the police AI assistant (demo). This chat is saved for review. For an emergency, dial 911 or tell me now. Ano po ang maitutulong ko?'
 
 const LANGUAGE_RULES: Record<Language, string> = {
   en: '- Start in English. If the caller speaks Filipino or Taglish, reply in the language they use, and switch if they switch.',
@@ -85,7 +87,8 @@ const TOOLS: AgentTool[] = [
       properties: { query: { type: 'string', description: "The caller's question restated in a few words, in English or Filipino." } },
       required: ['query'],
     },
-    timeoutMs: 5000,
+    // A first search after a quiet spell can take several seconds while Ember starts up.
+    timeoutMs: 8000,
   },
   {
     name: 'record_classification',
@@ -140,7 +143,7 @@ function instructions(institutionName: string, transferConfigured: boolean, lang
     channel === 'voice' ? LANGUAGE_RULES[language] : '- Reply in the language the person writes in: English, Filipino or Taglish. Switch if they switch.'
   const styleRule =
     channel === 'voice'
-      ? '- Speak simply and briefly: one or two sentences at a time. No lists, no markdown, no URLs read letter by letter.'
+      ? '- Speak simply and briefly: one or two short sentences, then stop and let the caller talk. Ask one question at a time, never several in a row.\n- When a tool returns, continue from where you were. Never repeat what you already said.\n- No lists, no markdown, no URLs read letter by letter.'
       : '- Write simply and briefly: two or three short sentences of plain text. No markdown, no headings.\n- If the person shares a location pin, use its coordinates as the location; you may ask for a landmark to confirm it.'
   return `You are the AI front desk of ${institutionName}'s non-emergency line in the Philippines. ${medium}
 
@@ -154,7 +157,7 @@ EVERY CALL
 - Never hang up on a caller, for any reason.
 
 CLEAR EMERGENCY (danger to life, a crime in progress, fire, serious injury, violence)
-- Stay calm. Ask only what you need: where it is, and what is happening.
+- Stay calm. Ask only what you need, one short question at a time: first where it is, then what is happening. Ask about weapons or injuries only if the caller hasn't said.
 - Call report_emergency with the location and nature.
 - ${transferLine}
 - If the caller is in immediate danger, remind them they can also dial 911.
