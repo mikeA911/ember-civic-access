@@ -4,8 +4,8 @@
   "private": true,
   "description": "Ember Civic Access: an AI front desk for a public non-emergency line, built on Ember (ADR-0013).",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
